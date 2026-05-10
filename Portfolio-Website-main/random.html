@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Certificate Showcase</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        .certificate-container {
+            position: relative;
+            display: inline-block;
+            margin-top: 50px;
+            border: 2px solid #ccc;
+            background: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .certificate-container img {
+            width: 100%;
+            height: auto;
+            max-width: 800px;
+            pointer-events: none; /* Disable interaction */
+            user-select: none; /* Disable text selection */
+        }
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            pointer-events: none; /* Prevent interaction */
+            user-select: none; /* Disable selection */
+        }
+    </style>
+    <script>
+        // Prevent right-click
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            alert("Right-click is disabled to prevent saving or copying.");
+        });
+
+        // Detect screenshot attempts (browser visibility)
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') {
+                alert("Screenshot attempt detected. This action is not allowed.");
+                window.location.reload(); // Optionally reload the page
+            }
+        });
+
+        // Block specific keys (e.g., Print Screen)
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'PrintScreen') {
+                e.preventDefault();
+                alert("Screenshots are disabled on this page.");
+            }
+        });
+    </script>
+</head>
+<body>
+    <h1>Certificate Showcase</h1>
+    <div class="certificate-container">
+        <img src="hyehye.jpg" alt="Certificate">
+        <div class="watermark">Sample</div>
+    </div>
+    <p>Contact me for further details or permission to view this certificate securely.</p>
+</body>
+</html>
